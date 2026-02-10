@@ -93,7 +93,7 @@ namespace University_Course_Registration_System
 
             foreach (var course in AvailableCourses)
             {
-                Console.WriteLine($"Course's - Code : {course.Value.CourseCode}, Name : {course.Value.CourseName}, Credits: {course.Value.Credits}, Enrollment : {course.Value.EnrollStudent}");
+                Console.WriteLine($"Course's - Code : {course.Value.CourseCode}, Name : {course.Value.CourseName}, Credits: {course.Value.Credits}, Enrollment : {course.Value.GetEnrollmentInfo()}");
             }
         }
 
@@ -102,7 +102,13 @@ namespace University_Course_Registration_System
             // TODO:
             // Validate student existence
             // Call student.DisplaySchedule()
-            throw new NotImplementedException();
+            // throw new NotImplementedException();
+
+            if (Students.ContainsKey(studentId))
+            {
+                Students[studentId].DisplaySchedule();
+            }
+            else throw new KeyNotFoundException($"The Student with Id {studentId} Not Found..!");
         }
 
         public void DisplaySystemSummary()
