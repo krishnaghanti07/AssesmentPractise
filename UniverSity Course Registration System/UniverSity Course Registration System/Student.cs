@@ -54,7 +54,7 @@ namespace University_Course_Registration_System
             {
                 return false;
             }
-            if (MaxCredits < (GetTotalCredits() + MaxCredits))
+            if (MaxCredits < (GetTotalCredits() + course.Credits))
             {
                 return false;
             }
@@ -77,11 +77,7 @@ namespace University_Course_Registration_System
             // 4. Call course.EnrollStudent()
             // throw new NotImplementedException();
 
-            if (!CanAddCourse (course))
-            {
-                return false;
-            }
-            if (course.IsFull())
+            if (!CanAddCourse(course) || course.IsFull())
             {
                 return false;
             }

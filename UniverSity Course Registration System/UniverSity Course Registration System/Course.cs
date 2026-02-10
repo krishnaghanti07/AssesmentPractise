@@ -82,5 +82,10 @@ namespace University_Course_Registration_System
         {
             return $"{CurrentEnrollment}/{MaxCapacity}";
         }
+
+        internal decimal get(object currentEnrollment)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

@@ -76,7 +76,7 @@ namespace University_Course_Registration_System
             // 2. Call student.DropCourse(courseCode)
             // throw new NotImplementedException();
 
-            if (Students.ContainsKey(studentId) && Students.ContainsKey(studentId))
+            if (Students.ContainsKey(studentId) && AvailableCourses.ContainsKey(courseCode))
             {
                 Students[studentId].DropCourse(courseCode);
                 Console.WriteLine($"Students with Id {studentId} is Removed from Course of CourseCode {courseCode}");
@@ -115,7 +115,12 @@ namespace University_Course_Registration_System
         {
             // TODO:
             // Display total students, total courses, average enrollment
-            throw new NotImplementedException();
+            // throw new NotImplementedException();
+
+            Console.WriteLine($"Total Students : {Students.Count}");
+            Console.WriteLine($"Total Courses : {AvailableCourses.Count}");
+
+            Console.WriteLine($"Average Enrollment : {Students.Count / AvailableCourses.Count}");
         }
     }
 }
